@@ -1,20 +1,16 @@
 
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
-interface Product {
-  id: number;
+type Product = {
   name: string;
   category: string;
   description: string;
-  price: number;
-  oldPrice?: number;
+  price: string;
   image: string;
-  rating: number;
-  tag?: string;
-}
-
+  veg: boolean;
+};
 @Component({
   selector: 'app-menu',
   standalone: true,
@@ -24,123 +20,95 @@ interface Product {
 })
 export class Menu {
 
-  searchText = '';
-  selectedCategory = 'All';
-  cartCount = 0;
+// Sri Anna Poorna Business Contact Details
+whatsappNumber = '919578894482';
+phoneNumber = '+919578894482';
 
-  categories = [
-    'All',
-    'Traditional Sweets',
-    'Snacks',
-    'Cakes',
-    'Cookies',
-    'Gift Boxes'
+// WhatsApp enquiry message
+// WhatsApp enquiry message
+orderMessage(productName?: string): string {
+  const message = productName
+    ? `Hello Sri Anna Poorna! I am interested in ${productName}. Please share its price and availability.`
+    : 'Hello Sri Anna Poorna! I would like to enquire about your sweets, snacks and starters. Please share the menu and prices.';
+
+  return `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+// Call business
+callBusiness(): void {
+  window.location.href = `tel:${this.phoneNumber}`;
+}
+
+
+ menuOpen = false;
+  showTop = false;
+  activeFilter = 'All';
+  submitted = false;
+
+  // Replace these example contact details before publishing.
+  readonly phoneDisplay = '+91 XXXXX XXXXX';
+  readonly phoneLink = '';
+  
+  readonly email = 'hello@sriannapoorna.example';
+  readonly address = 'Karaikudi, Tamil Nadu, India';
+  readonly mapUrl = '';
+
+  readonly categories = [
+    { title: 'Traditional Sweets', subtitle: 'A little sweetness in every celebration.', items: 'Adhirasam · Mysore Pak · Laddu · Jangiri', image: 'https://images.unsplash.com/photo-1605197161470-5d3f4f5f6f5b?auto=format&fit=crop&w=900&q=85', anchor: 'sweets' },
+    { title: 'Authentic Snacks', subtitle: 'Crisp, savoury and made for sharing.', items: 'Kara Sev · Murukku · Mixture · Thattai', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85', anchor: 'snacks' },
+    { title: 'Veg Starters', subtitle: 'Vegetarian favourites with a Chettinad touch.', items: 'Gobi 65 · Paneer Tikka · Mushroom Fry', image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85', anchor: 'veg-starters' },
+    { title: 'Non-Veg Starters', subtitle: 'Bold, satisfying flavours for every feast.', items: 'Chicken 65 · Mutton Chukka · Fish Fry', image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85', anchor: 'nonveg-starters' }
   ];
 
-  products: Product[] = [
-    {
-      id: 1,
-      name: 'Premium Mysore Pak',
-      category: 'Traditional Sweets',
-      description: 'Authentic ghee-rich traditional Mysore Pak.',
-      price: 280,
-      oldPrice: 320,
-      image: 'https://images.unsplash.com/photo-1605197583738-6b7c1f2e6c5b?w=600',
-      rating: 4.9,
-      tag: 'Bestseller'
-    },
-    {
-      id: 2,
-      name: 'Kaju Katli',
-      category: 'Traditional Sweets',
-      description: 'Delicate cashew sweets with a silver finish.',
-      price: 450,
-      image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600',
-      rating: 4.8,
-      tag: 'Popular'
-    },
-    {
-      id: 3,
-      name: 'Crispy Murukku',
-      category: 'Snacks',
-      description: 'Traditional crunchy South Indian snack.',
-      price: 160,
-      image: 'https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=600',
-      rating: 4.7
-    },
-    {
-      id: 4,
-      name: 'Chocolate Truffle Cake',
-      category: 'Cakes',
-      description: 'Rich chocolate cake with silky ganache.',
-      price: 650,
-      image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600',
-      rating: 4.9,
-      tag: 'Chef Special'
-    },
-    {
-      id: 5,
-      name: 'Butter Cookies',
-      category: 'Cookies',
-      description: 'Freshly baked, golden and buttery cookies.',
-      price: 220,
-      image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600',
-      rating: 4.6
-    },
-    {
-      id: 6,
-      name: 'Festival Sweet Box',
-      category: 'Gift Boxes',
-      description: 'A beautiful assortment of signature sweets.',
-      price: 899,
-      oldPrice: 999,
-      image: 'https://images.unsplash.com/photo-1548907040-4d42e3e9c5a9?w=600',
-      rating: 5.0,
-      tag: 'Special'
-    },
-    {
-      id: 7,
-      name: 'Mixture',
-      category: 'Snacks',
-      description: 'A spicy, crunchy mixture for every occasion.',
-      price: 180,
-      image: 'https://images.unsplash.com/photo-1599599810694-b5ac4dd0f8b2?w=600',
-      rating: 4.7
-    },
-    {
-      id: 8,
-      name: 'Chocolate Cookies',
-      category: 'Cookies',
-      description: 'Delicious cookies loaded with chocolate chips.',
-      price: 250,
-      image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600',
-      rating: 4.8
-    }
+  readonly products: Product[] = [
+    { name: 'Traditional Adhirasam', category: 'Sweets', description: 'A classic festive sweet with a rich, traditional finish.', price: 'Price on enquiry', image: 'https://images.unsplash.com/photo-1605197161470-5d3f4f5f6f5b?auto=format&fit=crop&w=900&q=85', veg: true },
+    { name: 'Mysore Pak', category: 'Sweets', description: 'A much-loved sweet for sharing and celebrations.', price: 'Price on enquiry', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=85', veg: true },
+    { name: 'Crispy Murukku', category: 'Snacks', description: 'A crunchy tea-time favourite with a satisfying bite.', price: 'Price on enquiry', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85', veg: true },
+    { name: 'Kara Sev', category: 'Snacks', description: 'A savoury snack for those who love a little spice.', price: 'Price on enquiry', image: 'https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=900&q=85', veg: true },
+    { name: 'Paneer Tikka', category: 'Veg Starters', description: 'A flavourful vegetarian starter for every get-together.', price: 'Price on enquiry', image: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=85', veg: true },
+    { name: 'Chicken 65', category: 'Non-Veg Starters', description: 'A crowd-pleasing starter with a fiery South Indian spirit.', price: 'Price on enquiry', image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85', veg: false }
   ];
 
-  get filteredProducts(): Product[] {
-    return this.products.filter(product => {
-      const matchesCategory =
-        this.selectedCategory === 'All' ||
-        product.category === this.selectedCategory;
+  readonly filters = ['All', 'Sweets', 'Snacks', 'Veg Starters', 'Non-Veg Starters'];
+  readonly reasons = [
+    { icon: '✦', title: 'Chettinad Inspiration', text: 'Celebrating the food heritage and flavours of Karaikudi.' },
+    { icon: '❖', title: 'Made for Sharing', text: 'Delicious choices for family moments, gatherings and celebrations.' },
+    { icon: '♧', title: 'A Varied Menu', text: 'Traditional sweets, savoury snacks and tempting starters in one place.' },
+    { icon: '♡', title: 'Personal Enquiries', text: 'Connect with us to discuss your selection and order requirements.' }
+  ];
 
-      const matchesSearch =
-        product.name.toLowerCase().includes(this.searchText.toLowerCase());
-
-      return matchesCategory && matchesSearch;
-    });
+  get visibleProducts(): Product[] {
+    return this.activeFilter === 'All'
+      ? this.products
+      : this.products.filter((product) => product.category === this.activeFilter);
   }
 
-  selectCategory(category: string): void {
-    this.selectedCategory = category;
+  setFilter(filter: string): void {
+    this.activeFilter = filter;
   }
 
-  addToCart(product: Product): void {
-    this.cartCount++;
-    alert(`${product.name} added to your cart!`);
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
   }
 
-  trackByProductId(index: number, product: Product): number {
-    return product.id;
+  closeMenu(): void {
+    this.menuOpen = false;
+  }
+
+ 
+
+  submitEnquiry(): void {
+    this.submitted = true;
+  }
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    this.showTop = window.scrollY > 450;
+  }
+
+  backToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }
+
+

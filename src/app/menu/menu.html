@@ -1,350 +1,240 @@
-
-<section class="menu-page">
-
-  <!-- Announcement Bar -->
-  <div class="announcement-bar">
-    <span>✨</span>
-    FRESHLY PREPARED • AUTHENTIC TASTE • made with bun
-    <span>✨</span>
+<div class="topline">
+  <div class="container topline-inner">
+    <span>⌖ &nbsp; Karaikudi, Tamil Nadu</span>
+    <span class="topline-note">✦ &nbsp; Authentic Chettinad flavours, made for memorable moments &nbsp; ✦</span>
   </div>
+</div>
 
-  <!-- Brand Header -->
-  
-<header class="brand-header">
-
-  <div class="brand-logo">
-
-    <div class="brand-emblem">
-      <span class="emblem-star">✦</span>
-      <span class="emblem-leaf">❧</span>
-    </div>
-
-    <div class="brand-name">
-      <div class="brand-overline">✧ EST. WITH LOVE ✧</div>
-
-      <h1 class="brand-title">
-        ANNAPOORNA
-      </h1>
-
-      <div class="brand-subtitle">
-        <span></span>
-        <h2>S W E E T S</h2>
-        <span></span>
-      </div>
-
-      <p class="brand-tagline">
-        THE ART OF TRADITIONAL SWEETNESS
-      </p>
-    </div>
-
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#home" (click)="closeMenu()" aria-label="Sri Anna Poorna home">
+      <!-- <span class="brand-seal"><img src="../../../public/sri-anna-poorna-icon.png" alt="icon"></span> -->
+       <span class="brand-seal">
+  <img src="/sri-anna-poorna-icon.png" alt="Sri Anna Poorna Logo" style="width:50px;height: 50px;">
+</span>
+      <span class="brand-copy"><strong>SRI ANNA POORNA</strong><small>Authentic Taste of Chettinad – Karaikudi</small></span>
+    </a>
+    <button class="menu-toggle" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" [class.open]="menuOpen" aria-label="Main navigation">
+      <a href="#home" (click)="closeMenu()">Home</a>
+      <a href="#story" (click)="closeMenu()">Our Story</a>
+      <a href="#sweets" (click)="closeMenu()">Sweets</a>
+      <a href="#snacks" (click)="closeMenu()">Snacks</a>
+      <a href="#veg-starters" (click)="closeMenu()">Veg Starters</a>
+      <a href="#nonveg-starters" (click)="closeMenu()">Non-Veg Starters</a>
+      <a href="#contact" (click)="closeMenu()">Contact</a>
+      <a class="nav-cta mobile-cta" href="#contact" (click)="closeMenu()">Order Now <span>↗</span></a>
+    </nav>
+    <a class="nav-cta desktop-cta" href="#contact">Order Now <span>↗</span></a>
   </div>
-
-  <nav class="brand-nav">
-    <a href="#home">Home</a>
-    <a href="#products">Our Collection</a>
-    <a href="#special">Special Offers</a>
-  </nav>
-
-  <a href="#products" class="header-order-btn">
-    Explore Sweets <span>→</span>
-  </a>
-
 </header>
 
-
-  <!-- Hero Section -->
-  <section class="hero-section" id="home">
-
-    <div class="hero-content">
-
-      <div class="hero-label">
-        <span class="pulse-dot"></span>
-        WELCOME TO ANNAPOORNA SWEETS
+<main>
+  <section class="hero" id="home">
+    <div class="hero-shade"></div>
+    <div class="container hero-content">
+      <p class="eyebrow light">A CELEBRATION OF KARAikudi's FOOD HERITAGE</p>
+      <h1>Bringing the authentic taste of <em>Chettinad</em> to your home.</h1>
+      <div class="ornament"><span></span> ✥ <span></span></div>
+      <p class="hero-description">Discover the rich flavours of Karaikudi through traditional sweets, crispy snacks and delicious veg &amp; non-veg starters, inspired by the warmth of South Indian food culture.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#menu">Explore our menu <span>→</span></a>
+        <a class="btn btn-outline-light" href="#contact">Contact us <span>↗</span></a>
       </div>
-
-      <h1>
-        A World Full of
-        <span class="gradient-text">Sweetness!</span>
-        <span class="hero-emoji">🍬</span>
-      </h1>
-
-      <p>
-        Bringing happiness to every occasion with authentic Indian sweets,
-        delicious crispy snacks and irresistible treats.
-        Experience the magic of tradition in every bite.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#products" class="primary-btn">
-          Explore Our Sweets <span>→</span>
-        </a>
-
-        <a href="#special" class="secondary-btn">
-          View Special Offers
-        </a>
-      </div>
-
-      <div class="hero-stats">
-        <div>
-          <strong>100%</strong>
-          <span>Fresh Quality</span>
-        </div>
-        <div>
-          <strong>♥</strong>
-          <span>Made with Love</span>
-        </div>
-        <div>
-          <strong>∞</strong>
-          <span>Sweet Memories</span>
-        </div>
-      </div>
-
+      <div class="hero-note"><span class="note-line"></span> TRADITION ON EVERY PLATE</div>
     </div>
-
-    <div class="hero-visual">
-
-      <div class="hero-glow"></div>
-
-      <div class="hero-main-image">
-        <img
-          src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1000"
-          alt="Delicious bakery treats">
-      </div>
-
-      <div class="floating-decoration decoration-one">🍩</div>
-      <div class="floating-decoration decoration-two">🍬</div>
-      <div class="floating-decoration decoration-three">🧁</div>
-      <div class="floating-decoration decoration-four">✨</div>
-
-      <div class="floating-offer">
-        <span>MADE FRESH</span>
-        <strong>EVERY DAY!</strong>
-        <small>Happiness in every bite</small>
-      </div>
-
-    </div>
-
+    <a class="hero-scroll" href="#specialities">SCROLL TO DISCOVER <span>↓</span></a>
   </section>
 
-  <!-- Benefits Strip -->
-  <section class="benefits-strip">
-
-    <div class="benefit-item">
-      <span>🍯</span>
-      <div>
-        <strong>Authentic Taste</strong>
-        <small>Traditional recipes</small>
-      </div>
+  <section class="intro-strip">
+    <div class="container intro-inner">
+      <span class="intro-mark">✳</span>
+      <p><strong>Rooted in Chettinad.</strong> Inspired by Karaikudi. Created for the joy of sharing good food.</p>
+      <span class="intro-mark">✳</span>
     </div>
-
-    <div class="benefit-item">
-      <span>🥮</span>
-      <div>
-        <strong>Freshly Prepared</strong>
-        <small>Quality ingredients</small>
-      </div>
-    </div>
-
-    <div class="benefit-item">
-      <span>🎁</span>
-      <div>
-        <strong>Perfect Gifting</strong>
-        <small>Special celebrations</small>
-      </div>
-    </div>
-
-    <div class="benefit-item">
-      <span>❤️</span>
-      <div>
-        <strong>Made with Love</strong>
-        <small>Sweetness in every bite</small>
-      </div>
-    </div>
-
   </section>
 
-  <!-- Product Section -->
-  <section class="products-section" id="products">
-
-    <div class="section-heading">
-
-      <div>
-        <span class="section-label">✦ HANDPICKED FOR YOU ✦</span>
-        <h2>Explore Our <span>Delights</span></h2>
-        <p>Discover your favourite sweets and snacks.</p>
+  <section class="section specialities" id="specialities">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">A LITTLE SOMETHING FOR EVERY CRAVING</p>
+        <h2>Explore our <em>specialities</em></h2>
+        <p>From nostalgic traditional sweets to savoury favourites and tempting starters.</p>
       </div>
-
-      <div class="cart-indicator">
-        <span class="cart-icon">🛒</span>
-        <span>My Cart</span>
-        <strong>{{ cartCount }}</strong>
-      </div>
-
-    </div>
-
-    <!-- Filters -->
-    <div class="filter-section">
-
-      <div class="category-list">
-
-        <button
-          *ngFor="let category of categories"
-          type="button"
-          [class.active]="selectedCategory === category"
-          (click)="selectCategory(category)">
-
-          {{ category }}
-
-        </button>
-
-      </div>
-
-      <div class="search-box">
-        <span>⌕</span>
-
-        <input
-          type="text"
-          [(ngModel)]="searchText"
-          placeholder="Find your favourite treat...">
-
-      </div>
-
-    </div>
-
-    <!-- Product Grid -->
-    <div class="product-grid">
-
-      <article
-        class="product-card"
-        *ngFor="let product of filteredProducts; trackBy: trackByProductId">
-
-        <div class="product-image">
-
-          <img
-            [src]="product.image"
-            [alt]="product.name"
-            loading="lazy">
-
-          <span class="product-tag" *ngIf="product.tag">
-            ✦ {{ product.tag }}
-          </span>
-
-          <button
-            class="quick-add"
-            type="button"
-            (click)="addToCart(product)"
-            aria-label="Add to cart">
-            +
-          </button>
-
-          <div class="image-overlay">
-            <span>DELICIOUSLY YOURS ❤️</span>
+      <div class="category-grid">
+        <article class="category-card" *ngFor="let category of categories" [id]="category.anchor">
+          <a class="category-image" [href]="'#menu'">
+            <img [src]="category.image" [alt]="category.title" loading="lazy">
+            <span class="image-index">0{{ categories.indexOf(category) + 1 }}</span>
+          </a>
+          <div class="category-copy">
+            <p class="eyebrow">SRI ANNA POORNA COLLECTION</p>
+            <h3>{{ category.title }}</h3>
+            <p>{{ category.subtitle }}</p>
+            <small>{{ category.items }}</small>
+            <a class="text-link" href="#menu">Explore collection <span>↗</span></a>
           </div>
-
-        </div>
-
-        <div class="product-info">
-
-          <span class="product-category">
-            {{ product.category }}
-          </span>
-
-          <h3>{{ product.name }}</h3>
-
-          <p>{{ product.description }}</p>
-
-          <div class="product-rating">
-            <span>★</span>
-            {{ product.rating }}
-            <small>Customer rating</small>
-          </div>
-
-          <div class="product-bottom">
-
-            <div class="price">
-              <strong>₹{{ product.price }}</strong>
-
-              <del *ngIf="product.oldPrice">
-                ₹{{ product.oldPrice }}
-              </del>
-            </div>
-
-            <button
-              class="add-cart-btn"
-              type="button"
-              (click)="addToCart(product)">
-              Add to Cart <span>+</span>
-            </button>
-
-          </div>
-
-        </div>
-
-      </article>
-
+        </article>
+      </div>
     </div>
-
-    <!-- Empty State -->
-    <div class="empty-state" *ngIf="filteredProducts.length === 0">
-
-      <span>🍪</span>
-      <h3>Oops! No treats found.</h3>
-      <p>Try another search or explore our complete collection.</p>
-
-      <button
-        type="button"
-        (click)="searchText = ''; selectCategory('All')">
-        Explore All Products
-      </button>
-
-    </div>
-
   </section>
 
-  <!-- Special Offer Banner -->
-  <section class="special-banner" id="special">
-
-    <div class="special-content">
-
-      <span class="special-label">🎉 MAKE EVERY MOMENT SWEETER</span>
-
-      <h2>
-        Share Happiness.<br>
-        <span>Gift Some Sweetness!</span>
-      </h2>
-
-      <p>
-        Celebrate festivals, birthdays and special occasions
-        with our delightful collection of sweet gift boxes.
-      </p>
-
-      <a href="#products" class="special-btn">
-        Explore Gift Collection <span>→</span>
-      </a>
-
+  <section class="story-section" id="story">
+    <div class="story-photo">
+      <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=85" alt="Traditional Indian savoury food arranged for sharing" loading="lazy">
+      <div class="photo-caption">THE ART OF GOOD FOOD <span>✦</span> THE JOY OF SHARING</div>
     </div>
-
-    <div class="special-visual">
-      <div class="gift-circle">🎁</div>
-      <span class="gift-decoration gift-one">✨</span>
-      <span class="gift-decoration gift-two">🍬</span>
-      <span class="gift-decoration gift-three">💛</span>
+    <div class="story-copy">
+      <p class="eyebrow light">OUR STORY · OUR ROOTS</p>
+      <h2>A taste of tradition,<br><em>a touch of love.</em></h2>
+      <div class="ornament left"><span></span> ✥ <span></span></div>
+      <p>At Sri Anna Poorna, we celebrate the rich culinary heritage of Chettinad and Karaikudi. Our menu brings together traditional flavours, delightful sweets, much-loved snacks and mouth-watering starters.</p>
+      <p>We believe food is more than a meal — it is a way to bring people together, honour traditions and create moments worth remembering.</p>
+      <a class="btn btn-gold" href="#contact">Get to know us <span>→</span></a>
+      <span class="story-watermark">சுவை</span>
     </div>
-
   </section>
 
-  <!-- Footer -->
-  <footer class="brand-footer">
-
-    <div class="footer-logo">
-      <h2>ANNAPOORNA <span>SWEETS</span></h2>
-      <p>Making every moment a little sweeter.</p>
+  <section class="section menu-section" id="menu">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">HANDPICKED FOR YOUR TABLE</p>
+        <h2>Favourites from <em>our menu</em></h2>
+        <p>Explore a selection of our signature-style offerings. Ask us for current availability and pricing.</p>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter menu items">
+        <button *ngFor="let filter of filters" type="button" [class.active]="activeFilter === filter" (click)="setFilter(filter)">{{ filter }}</button>
+      </div>
+      <div class="product-grid">
+        <article class="product-card" *ngFor="let product of visibleProducts">
+          <div class="product-image">
+            <img [src]="product.image" [alt]="product.name" loading="lazy">
+            <span class="food-tag" [class.nonveg]="!product.veg"><i></i>{{ product.veg ? 'VEG' : 'NON-VEG' }}</span>
+          </div>
+          <div class="product-info">
+            <p class="product-category">{{ product.category }}</p>
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <div class="product-bottom"><strong>{{ product.price }}</strong><a [href]="orderMessage(product.name)" [attr.target]="whatsappNumber ? '_blank' : null" rel="noopener">Enquire <span>↗</span></a></div>
+          </div>
+        </article>
+      </div>
+      <p class="menu-footnote">Prices and availability are shared directly on enquiry. No sample prices are displayed.</p>
     </div>
+  </section>
 
-    <p class="footer-copy">
-      © 2026 Annapoorna Sweets. Crafted with ❤️
-    </p>
+  <section class="promise-section">
+    <div class="container">
+      <div class="section-heading light-heading">
+        <p class="eyebrow light">THE SRI ANNA POORNA EXPERIENCE</p>
+        <h2>Good food. <em>Beautiful moments.</em></h2>
+        <p>What we want every visit and every order to feel like.</p>
+      </div>
+      <div class="promise-grid">
+        <article *ngFor="let reason of reasons"><span class="promise-icon">{{ reason.icon }}</span><h3>{{ reason.title }}</h3><p>{{ reason.text }}</p></article>
+      </div>
+      <p class="promise-disclaimer">Our story and service commitments are presented as brand values. Please confirm operational claims before publishing.</p>
+    </div>
+  </section>
 
-  </footer>
+  <section class="gallery-section section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">A FEAST FOR THE EYES</p>
+        <h2>Made to be <em>remembered.</em></h2>
+        <p>A glimpse of the colours, textures and food traditions that inspire us.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-large"><img src="https://images.unsplash.com/photo-1605197161470-5d3f4f5f6f5b?auto=format&fit=crop&w=1100&q=85" alt="Indian traditional sweet assortment" loading="lazy"><figcaption>Sweet traditions</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85" alt="Indian savoury snack platter" loading="lazy"><figcaption>Everyday favourites</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=85" alt="Vegetarian Indian dish" loading="lazy"><figcaption>Vegetarian delights</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=85" alt="Spiced chicken starter" loading="lazy"><figcaption>Bold starters</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=85" alt="Indian food served in a traditional style" loading="lazy"><figcaption>Food made for sharing</figcaption></figure>
+      </div>
+    </div>
+  </section>
 
-</section>
+  <section class="review-section">
+    <div class="container review-inner">
+      <div><p class="eyebrow light">A NOTE FROM OUR TABLE</p><h2>Every good meal<br>starts with <em>good company.</em></h2></div>
+      <div class="review-placeholder"><span class="quote-mark">“</span><p>Genuine customer feedback will be featured here. We look forward to sharing the experiences of people who enjoy Sri Anna Poorna.</p><small>— CUSTOMER STORIES COMING SOON</small></div>
+    </div>
+  </section>
+
+  <section class="contact-section section" id="contact">
+    <div class="container contact-layout">
+      <div class="contact-copy">
+        <p class="eyebrow">LET'S MAKE SOMETHING DELICIOUS HAPPEN</p>
+        <h2>We'd love to<br><em>hear from you.</em></h2>
+        <p class="contact-lead">Planning a family gathering, looking for your favourites or simply have a question? Send us an enquiry.</p>
+        <div class="contact-detail"><span>⌖</span><div><small>FIND US</small><p>{{ address }}</p></div></div>
+        <div class="contact-detail"><span>☎</span><div><small>CALL / WHATSAPP</small><p>{{ phoneDisplay }}</p></div></div>
+        <div class="contact-detail"><span>✉</span><div><small>EMAIL</small><p>{{ email }}</p></div></div>
+        <div class="contact-actions">
+          <a class="btn btn-maroon" [href]="phoneLink || 'mailto:' + email">Call / Email <span>↗</span></a>
+          <a class="btn btn-outline-maroon" [href]="orderMessage()" [attr.target]="whatsappNumber ? '_blank' : null" rel="noopener">WhatsApp enquiry <span>↗</span></a>
+        </div>
+        <p class="config-note">Contact fields are editable in <code>app.component.ts</code>. Add verified details before launch.</p>
+      </div>
+      <form class="contact-form" (ngSubmit)="submitEnquiry()" #enquiryForm="ngForm">
+        <p class="eyebrow">SEND AN ENQUIRY</p>
+        <h3>How can we help?</h3>
+        <label for="customerName">Your name</label>
+        <input id="customerName" name="customerName" type="text" placeholder="Enter your name" ngModel required>
+        <label for="customerPhone">Phone number</label>
+        <input id="customerPhone" name="customerPhone" type="tel" placeholder="Enter your phone number" ngModel required pattern="[0-9+() -]{8,18}">
+        <label for="customerMessage">Your message</label>
+        <textarea id="customerMessage" name="customerMessage" rows="4" placeholder="Tell us what you're looking for..." ngModel required></textarea>
+        <button class="btn btn-maroon form-submit" type="submit" [disabled]="!enquiryForm.valid">Submit enquiry <span>→</span></button>
+        <p class="form-hint" *ngIf="submitted">Thank you. This demo form is not connected to a server yet. Please contact the business using the details provided.</p>
+        <p class="form-hint" *ngIf="!submitted">This demo form validates your details locally. Connect an email or backend service to receive submissions.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand"><a class="brand footer-logo" href="#home"><span class="brand-seal">ஆ</span><span class="brand-copy"><strong>SRI ANNA POORNA</strong><small>Authentic Taste of Chettinad – Karaikudi</small></span></a><p>Celebrating the culinary spirit of Chettinad with sweets, snacks and starters inspired by Karaikudi.</p><span class="footer-rule"></span><small class="footer-tagline">Authentic Chettinad flavours — made with tradition, served with love.</small></div>
+    <div class="footer-links"><h4>EXPLORE</h4><a href="#home">Home</a><a href="#story">Our Story</a><a href="#specialities">Our Specialities</a><a href="#menu">Menu</a><a href="#contact">Contact Us</a></div>
+    <div class="footer-links"><h4>OUR MENU</h4><a href="#sweets">Traditional Sweets</a><a href="#snacks">Authentic Snacks</a><a href="#veg-starters">Veg Starters</a><a href="#nonveg-starters">Non-Veg Starters</a></div>
+    <div class="footer-links"><h4>GET IN TOUCH</h4><p>{{ address }}</p><p>{{ phoneDisplay }}</p><p>{{ email }}</p><a href="#contact" class="footer-contact">Make an enquiry ↗</a></div>
+  </div>
+  <div class="footer-bottom"><div class="container"><span>© {{ 2026 }} Sri Anna Poorna Sweets, Snacks &amp; Starters.</span><span>Rooted in tradition · Made for sharing</span></div></div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a
+  class="floating-whatsapp"
+  [href]="orderMessage()"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="WhatsApp enquiry"
+  title="Chat with us on WhatsApp"
+>
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Floating Call Button -->
+<button
+  class="floating-call"
+  type="button"
+  (click)="callBusiness()"
+  aria-label="Call Sri Anna Poorna"
+  title="Call us"
+>
+  <i class="fas fa-phone"></i>
+</button>
+
+<!-- Back to Top -->
+<button
+  class="back-top"
+  *ngIf="showTop"
+  type="button"
+  (click)="backToTop()"
+  aria-label="Back to top"
+>
+  ↑
+</button>

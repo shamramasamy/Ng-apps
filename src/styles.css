@@ -1,1 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body { margin: 0; font-family: 'DM Sans', sans-serif; color: #38251e; background: #fff7e9; }
+button, input, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: #d6ad60; color: #38151a; }
